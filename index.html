@@ -37,5 +37,34 @@
 <p>ごゆっくりどうぞ！</p>
 </center>
 
+
+<div style="text-align:center;">
+  <p>あなたは</p>
+  <span id="visitor-count">0000000</span>
+  <p>人目のお客様です！！</p>
+</div>
+
+<script>
+async function updateCounter() {
+  const display = document.getElementById("visitor-count");
+
+  try {
+    const response = await fetch(
+      "https://api.counterapi.dev/v1/ppp2989/visits/up"
+    );
+
+    if (!response.ok) throw new Error("Counter error");
+
+    const data = await response.json();
+
+    display.textContent = String(data.count).padStart(7, "0");
+  } catch (error) {
+    display.textContent = "-------";
+  }
+}
+
+updateCounter();
+</script>
+
 </body>
 </html>
