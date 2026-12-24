@@ -15,6 +15,7 @@ body {
   border: 2px solid #8999AA;
   padding: 10px;
   background-color: #DDE5F0;
+  min-height: 80vh;
 }
 
 .sidebar h2 {
