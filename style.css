@@ -3,6 +3,12 @@ body {
   color: #000000;
 }
 
+.logo {
+  font-size: clamp(40px, 10vw, 100px);
+  font-weight: bold;
+  text-align: left;
+}
+
 .layout {
   display: flex;
   gap: 20px;
