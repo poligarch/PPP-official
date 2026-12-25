@@ -9,6 +9,11 @@ body {
   align-items: stretch;
 }
 
+.header {
+  background-color: #D8E8D0;
+  padding: 20px;
+}
+
 .sidebar {
   width: 180px;
   flex-shrink: 0;
