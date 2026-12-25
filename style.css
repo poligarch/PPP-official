@@ -7,13 +7,15 @@ body {
   font-size: clamp(40px, 10vw, 100px);
   font-weight: bold;
   text-align: left;
+  line-height: 1;
   margin-bottom: 0;
 }
 
 .subtitle {
 margin-top: 0;
   text-align: left;
-  front-size: 20px
+  front-size: 20px;
+  line-hetght: 1;
 
 }
 
