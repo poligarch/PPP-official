@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>PPPゲームコーナー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">PPP</div>
+    <div class="subtitle">Panepistemion Poligarchi Philosophias</div>
+    
+</header>
+
+<hr>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2>MENU</h2>
+    <hr>
+    <p><a href="index.html">トップページ</a></p>
+    <p><a href="aboutppp.html">PPPについて</a></p>
+    <p><a href="ddd.html">DDD教授の部屋</a></p>
+ <p><a href="game.html">ゲームコーナー</a></p>
+    <details open>
+  <summary>掘削活動の記録(2026)</summary>
+  <p><a href="activity-2612.html">12月</a></p>
+</details>
+
+
+  </aside>
+
+  <main class="content">
+    <center>
+
+<h1>★ ゲームコーナー ★</h1>
+<p>楽しんでね(^_^)</p>
+
+<hr>
+<hr>
+
+<h2>◆ 数当てゲーム ◆</h2>
+
+<p>1〜100の数字を当ててください！</p>
+
+<input type="number" id="guess" min="1" max="100">
+
+<button onclick="checkGuess()">回答する</button>
+
+<p id="result">数字を入力してください。</p>
+
+<p id="count">挑戦回数：0回</p>
+
+<button onclick="resetGame()">もう一度遊ぶ</button>
+
+    <hr>
+    </center>
+  </main>
+
+</div>
+
+<script>
+let answer = Math.floor(Math.random() * 100) + 1;
+let count = 0;
+let finished = false;
+
+function checkGuess() {
+  if (finished) return;
+
+  let guess = Number(document.getElementById("guess").value);
+  let result = document.getElementById("result");
+
+  if (guess < 1 || guess > 100 || !Number.isInteger(guess)) {
+    result.textContent = "1〜100の整数を入力してください。";
+    return;
+  }
+
+  count++;
+
+  if (guess === answer) {
+    result.textContent = "正解！！おめでとう！";
+    finished = true;
+  } else if (guess < answer) {
+    result.textContent = "もっと大きい数字やで！";
+  } else {
+    result.textContent = "もっと小さい数字やで！";
+  }
+
+  document.getElementById("count").textContent =
+    "挑戦回数：" + count + "回";
+}
+
+function resetGame() {
+  answer = Math.floor(Math.random() * 100) + 1;
+  count = 0;
+  finished = false;
+
+  document.getElementById("guess").value = "";
+  document.getElementById("result").textContent =
+    "数字を入力してください。";
+  document.getElementById("count").textContent =
+    "挑戦回数：0回";
+}
+</script>
+
+</body>
+</html>
+
